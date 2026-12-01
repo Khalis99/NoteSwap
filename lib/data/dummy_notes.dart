@@ -10,7 +10,6 @@ final List<Note> dummyNotes = [
     week: 4,
     link: 'https://drive.google.com/file/d/week4-mad',
     createdAt: DateTime(2026, 10, 26),
-    isFavourite: true,
   ),
   Note(
     id: '1732600000001',
@@ -38,7 +37,6 @@ final List<Note> dummyNotes = [
     week: 5,
     link: 'https://drive.google.com/file/d/sorting',
     createdAt: DateTime(2026, 10, 19),
-    isFavourite: true,
   ),
   Note(
     id: '1732600000004',

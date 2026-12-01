@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:noteswap/data/dummy_notes.dart';
 import 'package:noteswap/models/note.dart';
 import 'package:noteswap/screens/about_screen.dart';
-import 'package:noteswap/screens/favourites_screen.dart';
 import 'package:noteswap/screens/notes_list_screen.dart';
 
-// Bottom-nav shell: Notes | Favs | About
+// Bottom-nav shell: Notes | About (Favs tab is added with E1 in week 10)
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key});
 
@@ -25,7 +24,6 @@ class _ShellScreenState extends State<ShellScreen> {
         index: _tab,
         children: [
           NotesListScreen(notes: _notes),
-          FavouritesScreen(notes: _notes),
           const AboutScreen(),
         ],
       ),
@@ -37,10 +35,6 @@ class _ShellScreenState extends State<ShellScreen> {
               icon: Icon(Icons.description_outlined),
               selectedIcon: Icon(Icons.description),
               label: 'Notes'),
-          NavigationDestination(
-              icon: Icon(Icons.star_border),
-              selectedIcon: Icon(Icons.star),
-              label: 'Favs'),
           NavigationDestination(
               icon: Icon(Icons.info_outline),
               selectedIcon: Icon(Icons.info),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:noteswap/models/note.dart';
 
-// Our custom widget: used by the Notes tab and the Favourites tab
+// Our custom widget: one note in the Notes list
 class NoteCard extends StatelessWidget {
   const NoteCard({super.key, required this.note, this.onTap});
 
@@ -22,9 +22,7 @@ class NoteCard extends StatelessWidget {
         title: Text(note.title,
             style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text('${note.courseCode} · Week ${note.week}'),
-        trailing: note.isFavourite
-            ? const Icon(Icons.star, color: Colors.amber)
-            : null,
+        trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
     );

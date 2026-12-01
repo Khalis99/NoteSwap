@@ -1,18 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:noteswap/models/note.dart';
-import 'package:noteswap/screens/note_form_screen.dart';
 
+// Milestone 1: read-only details of one note
 class NoteDetailScreen extends StatelessWidget {
   const NoteDetailScreen({super.key, required this.note});
 
   final Note note;
-
-  // Favourite, copy link and delete are wired up in later milestones
-  void _comingSoon(BuildContext context, String what) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('$what is coming soon')));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,44 +44,6 @@ class NoteDetailScreen extends StatelessWidget {
                   color: scheme.primary,
                   decoration: TextDecoration.underline,
                 ),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            icon: Icon(note.isFavourite ? Icons.star : Icons.star_border),
-            label: Text(note.isFavourite ? 'Favourited' : 'Favourite'),
-            onPressed: () => _comingSoon(context, 'Favourite'),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            icon: const Icon(Icons.copy),
-            label: const Text('Copy Link'),
-            onPressed: () => _comingSoon(context, 'Copy link'),
-          ),
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.edit_outlined),
-                label: const Text('Edit'),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    fullscreenDialog: true,
-                    builder: (_) => NoteFormScreen(note: note),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.delete_outline),
-                label: const Text('Delete'),
-                style: OutlinedButton.styleFrom(
-                    foregroundColor: scheme.error),
-                onPressed: () => _comingSoon(context, 'Delete'),
               ),
             ),
           ]),

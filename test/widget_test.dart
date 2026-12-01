@@ -17,13 +17,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Note Detail'), findsOneWidget);
     expect(find.text('Shared by Khalis'), findsOneWidget);
-
-    // Edit -> form prefilled
-    await tester.tap(find.text('Edit'));
-    await tester.pumpAndSettle();
-    expect(find.text('Edit Note'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close));
-    await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
 

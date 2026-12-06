@@ -14,13 +14,21 @@ class AboutScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const SizedBox(height: 16),
-          Icon(Icons.menu_book_outlined,
-              size: 72, color: Theme.of(context).colorScheme.primary),
+          Icon(
+            Icons.menu_book_outlined,
+            size: 72,
+            color: Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(height: 8),
-          Text('NoteSwap',
-              textAlign: TextAlign.center, style: text.headlineSmall),
-          const Text('Topic 22 · CSCI 4311 · v1.0',
-              textAlign: TextAlign.center),
+          Text(
+            'NoteSwap',
+            textAlign: TextAlign.center,
+            style: text.headlineSmall,
+          ),
+          const Text(
+            'Topic 22 · CSCI 4311 · v1.0',
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 32),
           Text('Team', style: text.titleMedium),
           const SizedBox(height: 8),

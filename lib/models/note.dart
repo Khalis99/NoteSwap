@@ -27,47 +27,56 @@ class Note {
     int? week,
     String? link,
     bool? isFavourite,
-  }) =>
-      Note(
-        id: id,
-        title: title ?? this.title,
-        courseCode: courseCode ?? this.courseCode,
-        sharedBy: sharedBy ?? this.sharedBy,
-        week: week ?? this.week,
-        link: link ?? this.link,
-        createdAt: createdAt,
-        isFavourite: isFavourite ?? this.isFavourite,
-      );
+  }) => Note(
+    id: id,
+    title: title ?? this.title,
+    courseCode: courseCode ?? this.courseCode,
+    sharedBy: sharedBy ?? this.sharedBy,
+    week: week ?? this.week,
+    link: link ?? this.link,
+    createdAt: createdAt,
+    isFavourite: isFavourite ?? this.isFavourite,
+  );
 
-  // for NoteStorage (shared_preferences) in Milestone 2
+  // used by NoteStorage to save/load notes as JSON (shared_preferences)
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'courseCode': courseCode,
-        'sharedBy': sharedBy,
-        'week': week,
-        'link': link,
-        'createdAt': createdAt.toIso8601String(),
-        'isFavourite': isFavourite,
-      };
+    'id': id,
+    'title': title,
+    'courseCode': courseCode,
+    'sharedBy': sharedBy,
+    'week': week,
+    'link': link,
+    'createdAt': createdAt.toIso8601String(),
+    'isFavourite': isFavourite,
+  };
 
   factory Note.fromJson(Map<String, dynamic> json) => Note(
-        id: json['id'] as String,
-        title: json['title'] as String,
-        courseCode: json['courseCode'] as String,
-        sharedBy: json['sharedBy'] as String,
-        week: json['week'] as int,
-        link: json['link'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        isFavourite: json['isFavourite'] as bool? ?? false,
-      );
+    id: json['id'] as String,
+    title: json['title'] as String,
+    courseCode: json['courseCode'] as String,
+    sharedBy: json['sharedBy'] as String,
+    week: json['week'] as int,
+    link: json['link'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    isFavourite: json['isFavourite'] as bool? ?? false,
+  );
 }
 
 // '26 Oct 2026' without pulling in the intl package
 String formatDate(DateTime d) {
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   return '${d.day} ${months[d.month - 1]} ${d.year}';
 }

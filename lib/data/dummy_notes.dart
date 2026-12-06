@@ -1,6 +1,6 @@
 import 'package:noteswap/models/note.dart';
 
-// 5 dummy notes for Milestone 1 (replaced by NoteStorage in Milestone 2)
+// 5 dummy notes shown on first launch (after that, NoteStorage loads saved notes)
 final List<Note> dummyNotes = [
   Note(
     id: '1732600000000',
@@ -10,6 +10,7 @@ final List<Note> dummyNotes = [
     week: 4,
     link: 'https://drive.google.com/file/d/week4-mad',
     createdAt: DateTime(2026, 10, 26),
+    isFavourite: true,
   ),
   Note(
     id: '1732600000001',

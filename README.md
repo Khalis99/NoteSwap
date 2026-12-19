@@ -1,45 +1,62 @@
-# NoteSwap
+# NoteSwap — CSCI 4311 Group Project
 
-**CSCI 4311 Mobile Application Development (Section 2), Topic 22: Notes Exchange**
+Section 2 · Group <number> · Topic 22 — Notes Exchange
 
 NoteSwap lets KICT students share links to their lecture notes, tagged by course code, so classmates can find notes for a course in seconds.
 
-**Twist:** filter the list by course code (e.g. CSCI 4311).
+**Twist:** filter the notes list by course code (e.g. CSCI 4311).
 
-## Features
+## Members
 
-### Core
-- **Notes list** with a custom `NoteCard` widget
-- **Search as you type** across title, course code and who shared the note
-- **Course code filter:** one chip per course, plus "All"
-- **Add / edit a note**, with validation:
-  - every field is required
-  - course code must be 4 letters + 4 digits; `csci4311` is saved as `CSCI 4311`
-  - week must be 1–14
-  - the link must start with `http://` or `https://`
-- **Note detail** page
-- **Delete with a confirm dialog**
-- **Data survives a restart:** notes are saved with `shared_preferences`
-- **Bottom navigation:** Notes | Favs | About
+1. Muhammad Khalis Bin Mohd Zakaria (<matric no>) — built: Note model (toJson/fromJson), NoteStorage (shared_preferences), bottom-nav shell, README
+2. Anas Imran Bin Ismail (<matric no>) — built: Notes List screen, search, course code filter (twist), NoteCard widget, E7 empty state
+3. Adni Nisrina Binti Zailanee (<matric no>) — built: Add/Edit Note form, validation rules, create + update
+4. Umairah Izzati Binti Badly Shah (<matric no>) — built: Note Detail screen, delete with confirm dialog, E1 favourites + Favs tab, E6 copy link, About screen
 
-### Extensions
-| Code | Extension | Where |
-|---|---|---|
-| E1 | Favourite notes + "favourites only" view | Star on each `NoteCard` or on the detail page; **Favs** tab reuses `NoteCard` |
-| E6 | Copy note link to clipboard | **Copy Link** on the detail page, ready to paste into a class WhatsApp group |
-| E7 | Empty state | Friendly icon and message when no notes match the search/filter, when there are no notes, or when there are no favourites |
-
-## Running the app
-
-You need the Flutter SDK (stable channel; developed with Flutter 3.47 / Dart 3.13).
+## How to run it
 
 ```bash
 flutter pub get
-flutter run            # pick an Android emulator, Chrome, etc.
-flutter test           # widget + unit tests
+flutter run
 ```
 
-On first launch the app shows 5 sample notes. After that it loads whatever was saved. To start fresh, uninstall the app or clear its storage.
+Developed with Flutter 3.47 (stable) / Dart 3.13. On first launch the app shows 5 sample notes. After that it loads whatever was saved on the device. Run `flutter test` for the widget and unit tests.
+
+## Demo video (unlisted)
+
+All four members are in one combined video: https://youtu.be/rQcOQkrAEoc
+
+| Member | Demonstrates |
+|---|---|
+| Khalis | Note model, saving with shared_preferences, bottom navigation, restart (data is still there) |
+| Anas | Notes list, search, course code filter (twist), E7 empty state |
+| Adni | Add form + validation, edit a note |
+| Umairah | Note detail, delete with confirm dialog, E1 favourites, E6 copy link, About |
+
+## Features checklist
+
+Core spec:
+- [x] 1. Four screens — list, detail, add/edit form, About
+- [x] 2. One model class with 5+ fields (`Note` has 8)
+- [x] 3. Full CRUD — add, read, edit, delete with confirm dialog
+- [x] 4. Data survives a restart (shared_preferences)
+- [x] 5. Search / filter on the list
+- [x] 6. Form validation — at least 2 rules (required fields, course code format, week 1–14, valid link)
+- [x] 7. One custom widget reused in 2 places (`NoteCard` in the Notes and Favs tabs)
+
+Extensions (required: members - 1 = 3):
+- [x] E1 Favourite notes + "favourites only" view (Favs tab)
+- [x] E6 Copy note link to clipboard
+- [x] E7 Empty state
+
+## Contribution table
+
+| Member | Built |
+|---|---|
+| Khalis | `lib/models/note.dart`, `lib/data/note_storage.dart`, `lib/data/dummy_notes.dart`, `lib/shell_screen.dart`, `lib/main.dart`, README |
+| Anas | `lib/screens/notes_list_screen.dart` (search + course filter), `lib/widgets/note_card.dart`, `lib/widgets/empty_state.dart` |
+| Adni | `lib/screens/note_form_screen.dart` (add/edit form, validation, create + update) |
+| Umairah | `lib/screens/note_detail_screen.dart` (detail, delete confirm, copy link), `lib/screens/favourites_screen.dart`, `lib/screens/about_screen.dart` |
 
 ## Project structure
 
@@ -62,29 +79,3 @@ lib/
     ├── note_card.dart             # custom widget used by Notes and Favs
     └── empty_state.dart           # E7 empty state
 ```
-
-### Note model
-
-| Field | Type | Example |
-|---|---|---|
-| id | String | `1732600000000` (timestamp) |
-| title | String | Week 4 notes |
-| courseCode | String | CSCI 4311 |
-| sharedBy | String | Khalis |
-| week | int | 6 |
-| link | String | https://drive.google.com/... |
-| createdAt | DateTime | 2026-11-26 |
-| isFavourite | bool | false |
-
-### How data flows
-
-`ShellScreen` holds the list of notes. It passes the notes down to the Notes and Favs tabs, together with `onAdd`, `onUpdate` and `onDelete` callbacks. Every callback updates the state and calls `NoteStorage.save()`, so any change is written to the device straight away.
-
-## Team
-
-| Member | Owns |
-|---|---|
-| Muhammad Khalis Bin Mohd Zakaria | Note model + toJson/fromJson, NoteStorage, bottom-nav shell, README |
-| Anas Imran Bin Ismail | Notes List screen: search, course code filter, NoteCard, E7 empty state |
-| Adni Nisrina Binti Zailanee | Add/Edit Note form: create + update, validation rules |
-| Umairah Izzati Binti Badly Shah | Note Detail screen: delete with confirm dialog, E1 favourites + Favs tab, E6 copy link, About screen |

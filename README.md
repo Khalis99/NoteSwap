@@ -8,10 +8,10 @@ NoteSwap lets KICT students share links to their lecture notes, tagged by course
 
 ## Members
 
-1. Muhammad Khalis Bin Mohd Zakaria (<matric no>) — built: Note model (toJson/fromJson), NoteStorage (shared_preferences), bottom-nav shell, README
-2. Anas Imran Bin Ismail (<matric no>) — built: Notes List screen, search, course code filter (twist), NoteCard widget, E7 empty state
-3. Adni Nisrina Binti Zailanee (<matric no>) — built: Add/Edit Note form, validation rules, create + update
-4. Umairah Izzati Binti Badly Shah (<matric no>) — built: Note Detail screen, delete with confirm dialog, E1 favourites + Favs tab, E6 copy link, About screen
+1. Muhammad Khalis Bin Mohd Zakaria (2318591) — built: Note model (toJson/fromJson), NoteStorage (shared_preferences), bottom-nav shell, README
+2. Anas Imran Bin Ismail (2317243) — built: Notes List screen, search, course code filter (twist), NoteCard widget, E7 empty state
+3. Adni Nisrina Binti Zailanee (2314188) — built: Add/Edit Note form, validation rules, create + update
+4. Umairah Izzati Binti Badly Shah (2315568) — built: Note Detail screen, delete with confirm dialog, E1 favourites + Favs tab, E6 copy link, About screen
 
 ## How to run it
 
@@ -28,7 +28,7 @@ All four members are in one combined video: https://youtu.be/rQcOQkrAEoc
 
 | Member | Demonstrates |
 |---|---|
-| Khalis | Note model, saving with shared_preferences, bottom navigation, restart (data is still there) |
+| Khalis | Note model, saving with shared_preferences |
 | Anas | Notes list, search, course code filter (twist), E7 empty state |
 | Adni | Add form + validation, edit a note |
 | Umairah | Note detail, delete with confirm dialog, E1 favourites, E6 copy link, About |
